@@ -58,6 +58,29 @@ document.documentElement.classList.remove("no-js");
     setTimeout(function () { wa.classList.remove("show-tip"); }, 9500);
   }
 
+  // ===== Abertura =====
+  var splash = document.querySelector(".splash");
+  if (splash && document.documentElement.classList.contains("has-splash")) {
+    var closed = false;
+    var closeSplash = function () {
+      if (closed) return;
+      closed = true;
+      try { sessionStorage.setItem("arca-abertura", "1"); } catch (e) {}
+      var finish = function () {
+        document.documentElement.classList.remove("has-splash");
+        splash.remove();
+      };
+      if (reduceMotion) { finish(); return; }
+      splash.classList.add("is-leaving");
+      // libera as animações do topo enquanto a cortina sobe
+      setTimeout(function () { document.documentElement.classList.remove("has-splash"); }, 250);
+      setTimeout(function () { splash.remove(); }, 800);
+    };
+    setTimeout(closeSplash, reduceMotion ? 900 : 2300);
+    splash.addEventListener("click", closeSplash);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter") closeSplash(); }, { once: true });
+  }
+
   // ===== Links "#topo" (logo) sempre voltam ao início da página =====
   document.querySelectorAll('a[href="#topo"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
