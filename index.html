@@ -51,11 +51,11 @@
   }
   </script>
 </head>
-<body>
+<body id="topo">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ====== HEADER ====== -->
-  <header class="header" id="topo">
+  <header class="header">
     <div class="container header__inner">
       <a href="#topo" class="header__brand" aria-label="Arca de Noé - início">
         <img src="/assets/logo.webp" alt="Arca de Noé - Escola de Educação Infantil" width="180" height="85" />
@@ -68,6 +68,7 @@
           <li><a href="#sobre">A escola</a></li>
           <li><a href="#turmas">Turmas</a></li>
           <li><a href="#alimentacao">Alimentação</a></li>
+          <li><a href="#espaco">Espaço</a></li>
           <li><a href="#depoimentos">Famílias</a></li>
           <li><a href="#contato">Contato</a></li>
           <li><a class="btn btn--small btn--green js-wa" data-event="whatsapp_header" href="#" target="_blank" rel="noopener">Agendar visita</a></li>
@@ -160,14 +161,12 @@
     <!-- ====== SOBRE ====== -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title">
       <div class="container about__inner">
-        <div class="about__art reveal reveal--left" aria-hidden="true">
-          <div class="blob">
-            <div class="ark">
-              <img src="/assets/logo.webp" alt="" width="900" height="426" loading="lazy" />
-            </div>
+        <div class="about__art reveal reveal--left">
+          <div class="blob blob--photo">
+            <img src="/assets/fotos/patio.webp" alt="Pátio da Arca de Noé com árvores, gramado, balanços e escorregadores" width="960" height="1280" loading="lazy" />
           </div>
-          <div class="sticker sticker--1"><strong>5,0</strong><span>no Google</span></div>
-          <div class="sticker sticker--2">💛<span>desde o<br/>berçário</span></div>
+          <div class="sticker sticker--1" aria-hidden="true"><strong>5,0</strong><span>no Google</span></div>
+          <div class="sticker sticker--2" aria-hidden="true">💛<span>desde o<br/>berçário</span></div>
         </div>
         <div class="about__text reveal reveal--right">
           <span class="eyebrow">A escola</span>
@@ -253,6 +252,68 @@
       <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,64 C180,110 360,10 540,48 C720,86 900,120 1080,80 C1260,40 1350,30 1440,50 L1440,120 L0,120 Z" />
       </svg>
+    </section>
+
+    <!-- ====== GALERIA ====== -->
+    <section class="section gallery" id="espaco" aria-labelledby="espaco-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Nosso espaço</span>
+          <h2 id="espaco-title">Um cantinho feito para crescer feliz</h2>
+          <p>Pátio amplo e arborizado, salas aconchegantes e refeitórios coloridos. Conheça um pouquinho da nossa casa.</p>
+        </header>
+        <div class="gallery__grid">
+          <figure class="g g--big reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/parquinho.webp" data-caption="Parquinho ao ar livre" aria-label="Ampliar foto: Parquinho ao ar livre">
+              <img src="/assets/fotos/parquinho.webp" alt="Parquinho com escorregadores e cama elástica" width="960" height="1280" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Parquinho ao ar livre</figcaption>
+          </figure>
+          <figure class="g g--tall reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/area-externa.webp" data-caption="Pátio todo fechado" aria-label="Ampliar foto: Pátio todo fechado">
+              <img src="/assets/fotos/area-externa.webp" alt="Pátio fechado com gramado, caminho de pedra e brinquedos" width="720" height="1120" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Pátio todo fechado</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/cantinho-leitura.webp" data-caption="Cantinho da leitura" aria-label="Ampliar foto: Cantinho da leitura">
+              <img src="/assets/fotos/cantinho-leitura.webp" alt="Cantinho da leitura com livros infantis, tapete e mesa" width="960" height="1280" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Cantinho da leitura</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/sala-decorada.webp" data-caption="Trabalhos das crianças" aria-label="Ampliar foto: Trabalhos das crianças">
+              <img src="/assets/fotos/sala-decorada.webp" alt="Sala decorada com bandeirinhas e trabalhos das crianças" width="960" height="1280" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Trabalhos das crianças</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/sala-maternal-2.webp" data-caption="Sala do Maternal II" aria-label="Ampliar foto: Sala do Maternal II">
+              <img src="/assets/fotos/sala-maternal-2.webp" alt="Sala do Maternal II com tapete, alfabeto e estante" width="720" height="870" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Sala do Maternal II</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/sala-pre-2.webp" data-caption="Sala do Pré II" aria-label="Ampliar foto: Sala do Pré II">
+              <img src="/assets/fotos/sala-pre-2.webp" alt="Sala do Pré II, ampla e iluminada" width="720" height="710" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Sala do Pré II</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/refeitorio-2.webp" data-caption="Refeitório II" aria-label="Ampliar foto: Refeitório II">
+              <img src="/assets/fotos/refeitorio-2.webp" alt="Refeitório com armários coloridos de arco-íris" width="720" height="890" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Refeitório II</figcaption>
+          </figure>
+          <figure class="g  reveal reveal--pop">
+            <button type="button" class="g__btn" data-full="/assets/fotos/refeitorio-1.webp" data-caption="Refeitório I" aria-label="Ampliar foto: Refeitório I">
+              <img src="/assets/fotos/refeitorio-1.webp" alt="Refeitório com mesas e cadeirinhas coloridas" width="720" height="920" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Refeitório I</figcaption>
+          </figure>
+        </div>
+        <p class="gallery__note reveal">Quer ver de pertinho? <a class="js-wa" data-event="whatsapp_galeria" href="#" target="_blank" rel="noopener">Agende uma visita →</a></p>
+      </div>
     </section>
 
     <!-- ====== DEPOIMENTOS ====== -->
@@ -350,6 +411,17 @@
       <p class="footer__copy">© <span id="ano">2026</span> Escola de Educação Infantil Arca de Noé. Feito com 💛 para as nossas crianças.</p>
     </div>
   </footer>
+
+  <!-- Lightbox da galeria -->
+  <dialog class="lightbox" aria-label="Foto ampliada">
+    <button type="button" class="lightbox__close" aria-label="Fechar">✕</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__fig">
+      <img src="" alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Próxima foto">›</button>
+  </dialog>
 
   <!-- WhatsApp flutuante -->
   <a class="wa-float js-wa" data-event="whatsapp_flutuante" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">

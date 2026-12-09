@@ -223,6 +223,15 @@ p { margin: 0 0 1em; }
   box-shadow: var(--shadow);
 }
 .ark { background: #fff; border-radius: 40px; padding: 1.4rem; box-shadow: var(--shadow); transform: rotate(-3deg); }
+.about__art::before {
+  content: ""; position: absolute; inset: 4% -4% -4% 4%; z-index: -1;
+  background: linear-gradient(135deg, var(--sky), var(--blue));
+  border-radius: 44% 56% 40% 60% / 58% 42% 58% 42%;
+  animation: morph 12s ease-in-out infinite reverse;
+}
+.about__art { isolation: isolate; }
+.blob--photo { padding: 0; overflow: hidden; border: 10px solid #fff; background: #fff; }
+.blob--photo img { width: 100%; height: 100%; object-fit: cover; }
 .sticker {
   position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 120px; height: 120px; border-radius: 50%; text-align: center; line-height: 1.1;
@@ -528,6 +537,68 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 880px) {
   .reveal--left, .reveal--right { transform: translateY(26px); }
+}
+
+
+/* Galeria */
+.gallery__grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 1rem;
+}
+.g { position: relative; margin: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); background: var(--cream-2); }
+.g--big { grid-column: span 2; grid-row: span 2; }
+.g--tall { grid-row: span 2; }
+.g__btn { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.g__btn:focus-visible { outline: 4px solid var(--blue); outline-offset: -4px; border-radius: 24px; }
+.g img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out), filter .4s; }
+.g:hover img { transform: scale(1.06); filter: saturate(1.1); }
+.g figcaption {
+  position: absolute; left: .7rem; bottom: .7rem; right: .7rem; pointer-events: none;
+  display: inline-block; width: fit-content; max-width: calc(100% - 1.4rem);
+  padding: .35rem .8rem; border-radius: 99px; background: rgba(255, 255, 255, .92);
+  font-family: var(--font-title); font-weight: 700; font-size: .98rem; color: var(--ink); line-height: 1.2;
+  box-shadow: var(--shadow-sm); transition: transform .3s var(--ease-back);
+}
+.g:hover figcaption { transform: translateY(-4px); }
+.g::after {
+  content: "⤢"; position: absolute; top: .7rem; right: .7rem; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: var(--ink); font-size: 1.1rem; pointer-events: none;
+  opacity: 0; scale: .6; transition: opacity .25s, scale .3s var(--ease-back);
+}
+.g:hover::after { opacity: 1; scale: 1; }
+.g.is-visible:hover { transform: none; }
+.gallery__note { text-align: center; margin: 2.2rem 0 0; font-weight: 800; }
+.gallery__note a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Lightbox */
+.lightbox {
+  border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh;
+  display: none; place-items: center;
+}
+.lightbox[open] { display: grid; animation: lbIn .3s var(--ease-out); }
+.lightbox::backdrop { background: rgba(31, 22, 48, .88); backdrop-filter: blur(4px); }
+@keyframes lbIn { from { opacity: 0; } }
+.lightbox__fig { margin: 0; display: grid; justify-items: center; gap: .9rem; }
+.lightbox__fig img {
+  max-width: min(92vw, 1000px); max-height: 80vh; width: auto; height: auto; border-radius: 20px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); animation: lbPop .35s var(--ease-back);
+}
+@keyframes lbPop { from { scale: .92; opacity: 0; } }
+.lightbox__fig figcaption { color: #fff; font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; }
+.lightbox__close, .lightbox__nav {
+  position: fixed; border: 0; cursor: pointer; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--ink);
+  font-size: 1.6rem; line-height: 1; box-shadow: var(--shadow); transition: transform .2s;
+}
+.lightbox__close:hover, .lightbox__nav:hover { transform: scale(1.08); }
+.lightbox__close { top: 1rem; right: 1rem; font-size: 1.2rem; }
+.lightbox__nav { top: 50%; translate: 0 -50%; font-size: 2.2rem; padding-bottom: 4px; }
+.lightbox__nav--prev { left: 1rem; }
+.lightbox__nav--next { right: 1rem; }
+
+@media (max-width: 880px) {
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; gap: .7rem; }
+  .g figcaption { font-size: .85rem; padding: .3rem .65rem; }
+  .lightbox__nav { top: auto; bottom: 1.2rem; translate: none; }
 }
 
 /* ===== Responsivo ===== */

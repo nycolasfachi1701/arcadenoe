@@ -58,6 +58,15 @@ document.documentElement.classList.remove("no-js");
     setTimeout(function () { wa.classList.remove("show-tip"); }, 9500);
   }
 
+  // ===== Links "#topo" (logo) sempre voltam ao início da página =====
+  document.querySelectorAll('a[href="#topo"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   // ===== Menu mobile =====
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("menu");
@@ -94,6 +103,45 @@ document.documentElement.classList.remove("no-js");
     }
   } else {
     items.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  // ===== Galeria com lightbox =====
+  var lb = document.querySelector(".lightbox");
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".g__btn"));
+  if (lb && shots.length && typeof lb.showModal === "function") {
+    var lbImg = lb.querySelector("img");
+    var lbCap = lb.querySelector("figcaption");
+    var current = 0;
+    var show = function (i) {
+      current = (i + shots.length) % shots.length;
+      var btn = shots[current];
+      lbImg.src = btn.getAttribute("data-full");
+      lbImg.alt = btn.querySelector("img").alt;
+      lbCap.textContent = btn.getAttribute("data-caption");
+      lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
+    };
+    shots.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        show(i); lb.showModal();
+        if (window.va) window.va("event", { name: "galeria_foto", data: { foto: btn.getAttribute("data-caption") } });
+      });
+    });
+    lb.querySelector(".lightbox__close").addEventListener("click", function () { lb.close(); });
+    lb.querySelector(".lightbox__nav--prev").addEventListener("click", function () { show(current - 1); });
+    lb.querySelector(".lightbox__nav--next").addEventListener("click", function () { show(current + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+    var startX = null;
+    lb.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
   }
 
   // ===== Ano no rodapé =====
