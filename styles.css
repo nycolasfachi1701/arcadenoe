@@ -77,7 +77,7 @@ p { margin: 0 0 1em; }
 .header.is-scrolled { box-shadow: 0 6px 24px -14px rgba(43, 33, 64, .35); }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .header__brand img { width: 150px; height: auto; }
-.nav__list { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+.nav__list { display: flex; align-items: center; gap: 1.3rem; list-style: none; margin: 0; padding: 0; }
 .nav__list a:not(.btn) {
   font-weight: 800; color: var(--ink); text-decoration: none; position: relative; padding: .3rem 0;
 }
@@ -353,6 +353,58 @@ p { margin: 0 0 1em; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+
+
+/* Níveis das turmas */
+.levels { list-style: none; padding: 0; margin: -.2rem 0 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.levels li {
+  padding: .3rem .85rem; border-radius: 99px; font-family: var(--font-title); font-weight: 700; font-size: 1rem;
+  color: var(--blue); background: #fff; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .35);
+}
+
+/* Alimentação */
+.food { padding-top: 1rem; }
+.food__box {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: center;
+  padding: 3.2rem; border-radius: 40px; color: #fff;
+  background:
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, .18) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .14) 0 18%, transparent 19%),
+    linear-gradient(135deg, #5aae08, var(--green) 55%, #9bd43a);
+  box-shadow: var(--shadow);
+}
+.food h2 { color: #fff; }
+.food__text p { opacity: .97; }
+.food__tags { list-style: none; padding: 0; margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.food__tags li {
+  padding: .45rem 1rem; border-radius: 99px; font-weight: 800; color: var(--green-d); background: #fff;
+}
+.food__art { display: grid; place-items: center; }
+.plate {
+  position: relative; width: min(100%, 340px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 58%, #f2f2f2 59% 62%, #fff 63%);
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .45), inset 0 0 0 10px rgba(0, 0, 0, .03);
+}
+.plate__center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem; }
+.plate__item {
+  position: absolute; width: 22%; aspect-ratio: 1; display: grid; place-items: center; font-size: 2.4rem;
+  background: #fff; border-radius: 50%; box-shadow: var(--shadow-sm);
+  animation: bob 5s ease-in-out infinite;
+}
+.plate__item--1 { top: -4%; left: 39%; }
+.plate__item--2 { top: 16%; right: -6%; animation-delay: -.8s; }
+.plate__item--3 { bottom: 16%; right: -6%; animation-delay: -1.6s; }
+.plate__item--4 { bottom: -4%; left: 39%; animation-delay: -2.4s; }
+.plate__item--5 { bottom: 16%; left: -6%; animation-delay: -3.2s; }
+.plate__item--6 { top: 16%; left: -6%; animation-delay: -4s; }
+
+@media (max-width: 880px) {
+  .food__box { grid-template-columns: 1fr; padding: 2.5rem 1.6rem; text-align: center; gap: 2.5rem; }
+  .food__tags { justify-content: center; }
+  .plate { width: min(100%, 260px); }
+  .plate__item { font-size: 1.8rem; }
+  .plate__center { font-size: 3.8rem; }
+}
 
 /* ===== Responsivo ===== */
 @media (max-width: 1024px) {

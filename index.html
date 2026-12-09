@@ -46,6 +46,7 @@
       "postalCode": "99020-170",
       "addressCountry": "BR"
     },
+    "openingHours": "Mo-Fr 07:00-18:45",
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "22" }
   }
   </script>
@@ -66,6 +67,7 @@
         <ul class="nav__list" id="menu">
           <li><a href="#sobre">A escola</a></li>
           <li><a href="#turmas">Turmas</a></li>
+          <li><a href="#alimentacao">Alimentação</a></li>
           <li><a href="#depoimentos">Famílias</a></li>
           <li><a href="#contato">Contato</a></li>
           <li><a class="btn btn--small btn--green js-wa" data-event="whatsapp_header" href="#" target="_blank" rel="noopener">Agendar visita</a></li>
@@ -95,7 +97,7 @@
             <strong>5,0</strong> no Google · 22 avaliações
           </a>
           <h1>Um lugar onde a criança <span class="hl hl--pink">aprende</span> com <span class="hl hl--orange">amor</span>.</h1>
-          <p class="lead">Na <strong>Arca de Noé</strong>, cada pequeno é recebido com carinho, cuidado e alegria. Um ambiente seguro e acolhedor para crescer, brincar e descobrir o mundo — bem pertinho de você, no bairro Fátima, em Passo Fundo.</p>
+          <p class="lead">Na <strong>Arca de Noé</strong>, cada pequeno é recebido com carinho, cuidado e alegria. Um ambiente seguro e acolhedor para crescer, brincar e descobrir o mundo, com alimentação inclusa e atendimento das 7h às 18h45, no bairro Fátima, em Passo Fundo.</p>
           <div class="hero__ctas">
             <a class="btn btn--green btn--big js-wa" data-event="whatsapp_hero" href="#" target="_blank" rel="noopener">
               <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whats"/></svg>
@@ -174,10 +176,41 @@
           <ul class="checks">
             <li>Equipe atenciosa e dedicada</li>
             <li>Ambiente seguro, alegre e acolhedor</li>
+            <li>Alimentação inclusa, com cardápio feito por nutricionista</li>
             <li>Proximidade e diálogo com as famílias</li>
             <li>Acessibilidade para cadeira de rodas</li>
           </ul>
           <a class="btn btn--orange js-wa" data-event="whatsapp_sobre" href="#" target="_blank" rel="noopener">Quero conhecer pessoalmente</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== ALIMENTAÇÃO ====== -->
+    <section class="section food" id="alimentacao" aria-labelledby="food-title">
+      <div class="container">
+        <div class="food__box reveal">
+          <div class="food__art" aria-hidden="true">
+            <div class="plate">
+              <span class="plate__item plate__item--1">🍎</span>
+              <span class="plate__item plate__item--2">🥕</span>
+              <span class="plate__item plate__item--3">🥦</span>
+              <span class="plate__item plate__item--4">🍌</span>
+              <span class="plate__item plate__item--5">🍚</span>
+              <span class="plate__item plate__item--6">🍓</span>
+              <span class="plate__center">🥗</span>
+            </div>
+          </div>
+          <div class="food__text">
+            <span class="eyebrow eyebrow--light">Alimentação</span>
+            <h2 id="food-title">Alimentação inclusa, saudável e feita com carinho</h2>
+            <p>Toda a alimentação das crianças já está <strong>inclusa</strong>. Os pais não precisam se preocupar com lancheira nem com marmita.</p>
+            <p>O <strong>cardápio é elaborado por nutricionista</strong>, pensado para cada fase do desenvolvimento, com refeições equilibradas, variadas e cheias de cor e sabor.</p>
+            <ul class="food__tags">
+              <li>✔ Tudo incluso</li>
+              <li>✔ Cardápio de nutricionista</li>
+              <li>✔ Adequado a cada idade</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -191,26 +224,29 @@
         <header class="section__head reveal">
           <span class="eyebrow eyebrow--light">Turmas</span>
           <h2 id="turmas-title">Do primeiro passinho à pré-escola</h2>
-          <p>Cada fase tem suas descobertas. Acompanhamos seu filho em todas elas.</p>
+          <p>São 6 turmas, do Berçário I ao Pré II. Cada fase tem suas descobertas, e acompanhamos seu filho em todas elas.</p>
         </header>
         <div class="grid grid--3">
           <article class="class-card reveal">
             <div class="class-card__emoji" aria-hidden="true">🍼</div>
             <h3>Berçário</h3>
+            <ul class="levels"><li>Berçário I</li><li>Berçário II</li></ul>
             <p>Cuidado individual, afeto e rotina tranquila para os bebês se sentirem seguros e amados.</p>
           </article>
           <article class="class-card reveal">
             <div class="class-card__emoji" aria-hidden="true">🧸</div>
             <h3>Maternal</h3>
+            <ul class="levels"><li>Maternal I</li><li>Maternal II</li></ul>
             <p>Brincadeiras, convivência e autonomia: a hora de explorar, falar, criar e fazer amigos.</p>
           </article>
           <article class="class-card reveal">
             <div class="class-card__emoji" aria-hidden="true">🎨</div>
             <h3>Pré-escola</h3>
+            <ul class="levels"><li>Pré I</li><li>Pré II</li></ul>
             <p>Preparação para a vida escolar com criatividade, curiosidade e muita alegria em aprender.</p>
           </article>
         </div>
-        <p class="classes__note reveal">Consulte disponibilidade de vagas e horários pelo WhatsApp. <a class="js-wa" data-event="whatsapp_turmas" href="#" target="_blank" rel="noopener">Falar agora →</a></p>
+        <p class="classes__note reveal">Consulte a disponibilidade de vagas pelo WhatsApp. <a class="js-wa" data-event="whatsapp_turmas" href="#" target="_blank" rel="noopener">Falar agora →</a></p>
       </div>
       <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,64 C180,110 360,10 540,48 C720,86 900,120 1080,80 C1260,40 1350,30 1440,50 L1440,120 L0,120 Z" />
@@ -279,7 +315,7 @@
             </li>
             <li>
               <span class="info-list__icon info-list__icon--blue"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span>
-              <div><strong>Horário</strong><span>Segunda a sexta · até 18h45</span></div>
+              <div><strong>Horário</strong><span>Segunda a sexta · das 7h às 18h45</span></div>
             </li>
             <li>
               <span class="info-list__icon info-list__icon--pink"><svg viewBox="0 0 24 24"><use href="#i-access"/></svg></span>
@@ -308,7 +344,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <img src="/assets/logo.webp" alt="Arca de Noé - Escola de Educação Infantil" width="200" height="95" loading="lazy" />
-      <p>R. Thomáz Gonzaga, 911 – Fátima, Passo Fundo – RS<br/>(54) 99148-0805</p>
+      <p>R. Thomáz Gonzaga, 911 – Fátima, Passo Fundo – RS<br/>(54) 99148-0805 · Segunda a sexta, das 7h às 18h45</p>
       <p class="footer__copy">© <span id="ano">2026</span> Escola de Educação Infantil Arca de Noé. Feito com 💛 para as nossas crianças.</p>
     </div>
   </footer>
