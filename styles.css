@@ -601,6 +601,56 @@ p { margin: 0 0 1em; }
   .lightbox__nav { top: auto; bottom: 1.2rem; translate: none; }
 }
 
+
+/* =====================================================
+   Abertura (splash) — só existe quando <html> tem .has-splash
+   ===================================================== */
+.has-splash body { overflow: hidden; }
+html:not(.has-splash) .splash:not(.is-leaving) { display: none; }
+.splash {
+  animation: splashFailsafe 0s linear 6s forwards; /* se o JS falhar, some sozinha */
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 10%, #fff4c2 0, transparent 40%),
+    linear-gradient(180deg, #dff5ff 0%, #f2fbff 50%, var(--cream) 100%);
+  cursor: pointer;
+}
+.splash.is-leaving {
+  transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 120px 120px;
+  transition: transform .75s cubic-bezier(.7, 0, .3, 1), border-radius .75s;
+}
+.splash__inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.2rem; padding: 0 1.5rem; text-align: center; translate: 0 -4vh; }
+.splash__logo {
+  width: min(78vw, 460px); height: auto;
+  filter: drop-shadow(0 16px 22px rgba(43, 33, 64, .15));
+  animation: splashLogo .9s var(--ease-back) .1s backwards, splashRock 3s ease-in-out 1s infinite;
+  transform-origin: 50% 80%;
+}
+@keyframes splashFailsafe { to { visibility: hidden; pointer-events: none; } }
+@keyframes splashLogo { from { opacity: 0; scale: .6; translate: 0 30px; } }
+@keyframes splashRock { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+.splash__msg { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 4.2vw, 2.3rem); line-height: 1.15; color: var(--ink); }
+.splash__msg span { display: block; animation: introUp .7s var(--ease-out) backwards; }
+.splash__msg span:nth-child(1) { animation-delay: .55s; }
+.splash__msg span:nth-child(2) { animation-delay: .75s; }
+.splash__hl { font-style: normal; }
+.splash__hl--pink { color: var(--pink); }
+.splash__hl--orange { color: var(--orange-d); }
+.splash__dots { display: flex; gap: .5rem; animation: introUp .5s var(--ease-out) 1s backwards; }
+.splash__dots i { width: 12px; height: 12px; border-radius: 50%; animation: bob 1s ease-in-out infinite; }
+.splash__dots i:nth-child(1) { background: var(--orange); }
+.splash__dots i:nth-child(2) { background: var(--pink); animation-delay: .12s; }
+.splash__dots i:nth-child(3) { background: var(--green); animation-delay: .24s; }
+.splash__dots i:nth-child(4) { background: var(--sky); animation-delay: .36s; }
+.splash__waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 22vh; min-height: 110px; }
+.splash__waves .w1 { fill: var(--sky); opacity: .35; animation: waveSlide 7s linear infinite; }
+.splash__waves .w2 { fill: var(--blue); opacity: .3; animation: waveSlide 5s linear infinite reverse; }
+@keyframes waveSlide { to { transform: translateX(-50%); } }
+
+/* Enquanto a abertura está na tela, as animações do topo esperam */
+.has-splash .intro, .has-splash .hero__art, .has-splash .rainbow span,
+.has-splash .bubble, .has-splash .hl::after { animation-play-state: paused; }
+
 /* ===== Responsivo ===== */
 @media (max-width: 1024px) {
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
