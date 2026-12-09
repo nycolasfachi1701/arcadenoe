@@ -74,6 +74,7 @@
         </ul>
       </nav>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="conteudo">
@@ -91,15 +92,15 @@
       </div>
 
       <div class="container hero__inner">
-        <div class="hero__text reveal">
-          <a class="rating-pill" href="#depoimentos">
+        <div class="hero__text">
+          <a class="rating-pill intro" style="--i:0" href="#depoimentos">
             <span class="stars" aria-hidden="true">★★★★★</span>
             <strong>5,0</strong> no Google · 22 avaliações
           </a>
-          <h1>Um lugar onde a criança <span class="hl hl--pink">aprende</span> com <span class="hl hl--orange">amor</span>.</h1>
-          <p class="lead">Na <strong>Arca de Noé</strong>, cada pequeno é recebido com carinho, cuidado e alegria. Um ambiente seguro e acolhedor para crescer, brincar e descobrir o mundo, com alimentação inclusa e atendimento das 7h às 18h45, no bairro Fátima, em Passo Fundo.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--green btn--big js-wa" data-event="whatsapp_hero" href="#" target="_blank" rel="noopener">
+          <h1 class="intro" style="--i:1">Um lugar onde a criança <span class="hl hl--pink">aprende</span> com <span class="hl hl--orange">amor</span>.</h1>
+          <p class="lead intro" style="--i:2">Na <strong>Arca de Noé</strong>, cada pequeno é recebido com carinho, cuidado e alegria. Um ambiente seguro e acolhedor para crescer, brincar e descobrir o mundo, com alimentação inclusa e atendimento das 7h às 18h45, no bairro Fátima, em Passo Fundo.</p>
+          <div class="hero__ctas intro" style="--i:3">
+            <a class="btn btn--green btn--big btn--shine js-wa" data-event="whatsapp_hero" href="#" target="_blank" rel="noopener">
               <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whats"/></svg>
               Agende uma visita
             </a>
@@ -107,7 +108,7 @@
           </div>
         </div>
 
-        <div class="hero__art reveal" aria-hidden="true">
+        <div class="hero__art" aria-hidden="true">
           <div class="rainbow">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -132,22 +133,22 @@
           <h2 id="dif-title">Tudo o que seu filho precisa para ser feliz</h2>
         </header>
         <div class="grid grid--4">
-          <article class="card card--orange reveal">
+          <article class="card card--orange reveal reveal--pop">
             <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></div>
             <h3>Amor e carinho</h3>
             <p>Atendimento afetuoso e dedicado, para que cada criança se sinta em casa desde o primeiro dia.</p>
           </article>
-          <article class="card card--blue reveal">
+          <article class="card card--blue reveal reveal--pop">
             <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
             <h3>Segurança</h3>
             <p>Pátio todo fechado e monitorado por câmeras, e comunicação direta com os pais pelo WhatsApp.</p>
           </article>
-          <article class="card card--green reveal">
+          <article class="card card--green reveal reveal--pop">
             <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-puzzle"/></svg></div>
             <h3>Aprender brincando</h3>
             <p>Brincadeiras, música e descobertas que estimulam o desenvolvimento de forma leve e divertida.</p>
           </article>
-          <article class="card card--pink reveal">
+          <article class="card card--pink reveal reveal--pop">
             <div class="card__icon"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></div>
             <h3>Espaço acolhedor</h3>
             <p>Nossa casa nova foi preparada com muito cuidado para receber as crianças com conforto e alegria.</p>
@@ -159,7 +160,7 @@
     <!-- ====== SOBRE ====== -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title">
       <div class="container about__inner">
-        <div class="about__art reveal" aria-hidden="true">
+        <div class="about__art reveal reveal--left" aria-hidden="true">
           <div class="blob">
             <div class="ark">
               <img src="/assets/logo.webp" alt="" width="900" height="426" loading="lazy" />
@@ -168,7 +169,7 @@
           <div class="sticker sticker--1"><strong>5,0</strong><span>no Google</span></div>
           <div class="sticker sticker--2">💛<span>desde o<br/>berçário</span></div>
         </div>
-        <div class="about__text reveal">
+        <div class="about__text reveal reveal--right">
           <span class="eyebrow">A escola</span>
           <h2 id="sobre-title">Uma arca cheia de amor, cuidado e descobertas</h2>
           <p>A <strong>Escola de Educação Infantil Arca de Noé</strong> nasceu para ser uma extensão do lar. Aqui, as crianças são cuidadas com atenção, carinho e dedicação, enquanto aprendem, criam laços e se desenvolvem no seu próprio tempo.</p>
@@ -228,19 +229,19 @@
           <p>São 6 turmas, do Berçário I ao Pré II. Cada fase tem suas descobertas, e acompanhamos seu filho em todas elas.</p>
         </header>
         <div class="grid grid--3">
-          <article class="class-card reveal">
+          <article class="class-card reveal reveal--pop">
             <div class="class-card__emoji" aria-hidden="true">🍼</div>
             <h3>Berçário</h3>
             <ul class="levels"><li>Berçário I</li><li>Berçário II</li></ul>
             <p>Cuidado individual, afeto e rotina tranquila para os bebês se sentirem seguros e amados.</p>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card reveal reveal--pop">
             <div class="class-card__emoji" aria-hidden="true">🧸</div>
             <h3>Maternal</h3>
             <ul class="levels"><li>Maternal I</li><li>Maternal II</li></ul>
             <p>Brincadeiras, convivência e autonomia: a hora de explorar, falar, criar e fazer amigos.</p>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card reveal reveal--pop">
             <div class="class-card__emoji" aria-hidden="true">🎨</div>
             <h3>Pré-escola</h3>
             <ul class="levels"><li>Pré I</li><li>Pré II</li></ul>
@@ -261,7 +262,7 @@
           <span class="eyebrow">Famílias</span>
           <h2 id="dep-title">Quem conhece, recomenda</h2>
           <div class="score">
-            <span class="score__num">5,0</span>
+            <span class="score__num" data-count="5">5,0</span>
             <div>
               <span class="stars stars--big" aria-label="5 de 5 estrelas">★★★★★</span>
               <small>22 avaliações no Google</small>
@@ -292,7 +293,7 @@
           <h2>Venha conhecer a Arca de Noé! 🚢</h2>
           <p>Agende uma visita, conheça nosso espaço e a nossa equipe. Vai ser um prazer receber sua família.</p>
         </div>
-        <a class="btn btn--white btn--big js-wa" data-event="whatsapp_cta" href="#" target="_blank" rel="noopener">
+        <a class="btn btn--white btn--big btn--shine js-wa" data-event="whatsapp_cta" href="#" target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-whats"/></svg>
           Chamar no WhatsApp
         </a>
@@ -302,7 +303,7 @@
     <!-- ====== CONTATO ====== -->
     <section class="section contact" id="contato" aria-labelledby="contato-title">
       <div class="container contact__inner">
-        <div class="contact__info reveal">
+        <div class="contact__info reveal reveal--left">
           <span class="eyebrow">Contato</span>
           <h2 id="contato-title">Estamos te esperando</h2>
           <ul class="info-list">
@@ -331,7 +332,7 @@
             <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=R.+Thom%C3%A1z+Gonzaga%2C+911+-+F%C3%A1tima%2C+Passo+Fundo+-+RS%2C+99020-170" target="_blank" rel="noopener" data-event="rota_maps">Como chegar</a>
           </div>
         </div>
-        <div class="contact__map reveal">
+        <div class="contact__map reveal reveal--right">
           <iframe
             title="Mapa: Escola de Educação Infantil Arca de Noé"
             src="https://www.google.com/maps?q=R.+Thom%C3%A1z+Gonzaga,+911+-+F%C3%A1tima,+Passo+Fundo+-+RS,+99020-170&output=embed"
@@ -352,6 +353,7 @@
 
   <!-- WhatsApp flutuante -->
   <a class="wa-float js-wa" data-event="whatsapp_flutuante" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    <span class="wa-float__tip" aria-hidden="true">Fale com a gente! 👋</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whats"/></svg>
   </a>
 

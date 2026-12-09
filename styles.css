@@ -75,8 +75,8 @@ p { margin: 0 0 1em; }
   transition: box-shadow .25s;
 }
 .header.is-scrolled { box-shadow: 0 6px 24px -14px rgba(43, 33, 64, .35); }
-.header__inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-.header__brand img { width: 150px; height: auto; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 84px; transition: height .3s ease; }
+.header__brand img { width: 150px; height: auto; transition: width .3s ease; }
 .nav__list { display: flex; align-items: center; gap: 1.3rem; list-style: none; margin: 0; padding: 0; }
 .nav__list a:not(.btn) {
   font-weight: 800; color: var(--ink); text-decoration: none; position: relative; padding: .3rem 0;
@@ -202,7 +202,7 @@ p { margin: 0 0 1em; }
 .card p { color: var(--ink-soft); margin: 0; }
 .card__icon {
   width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; margin-bottom: 1.1rem;
-  color: #fff; background: var(--c); transform: rotate(-6deg);
+  color: #fff; background: var(--c); rotate: -6deg;
   box-shadow: 0 10px 20px -8px var(--c);
 }
 .card__icon svg { width: 34px; height: 34px; }
@@ -379,7 +379,7 @@ p { margin: 0 0 1em; }
 .food__tags li {
   padding: .45rem 1rem; border-radius: 99px; font-weight: 800; color: var(--green-d); background: #fff;
 }
-.food__art { display: grid; place-items: center; }
+.food__art { display: grid; place-items: center; padding: 1.5rem 1rem; overflow: hidden; }
 .plate {
   position: relative; width: min(100%, 340px); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, #fff 0 58%, #f2f2f2 59% 62%, #fff 63%);
@@ -401,9 +401,133 @@ p { margin: 0 0 1em; }
 @media (max-width: 880px) {
   .food__box { grid-template-columns: 1fr; padding: 2.5rem 1.6rem; text-align: center; gap: 2.5rem; }
   .food__tags { justify-content: center; }
-  .plate { width: min(100%, 260px); }
+  .plate { width: min(100% - 48px, 230px); }
   .plate__item { font-size: 1.8rem; }
   .plate__center { font-size: 3.8rem; }
+}
+
+
+/* =====================================================
+   Motion — sutil, rápido e sempre com fallback visível
+   (o estado final é o padrão; as animações só "entram")
+   ===================================================== */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-back: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Barra de progresso da rolagem */
+.progress {
+  position: absolute; left: 0; bottom: 0; height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--plum), var(--pink), var(--green), var(--blue), var(--sky));
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+
+/* Header compacta ao rolar */
+.header.is-scrolled .header__inner { height: 70px; }
+.header.is-scrolled .header__brand img { width: 128px; }
+
+/* Entrada do topo (escalonada) */
+.intro { animation: introUp .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+@keyframes introUp { from { opacity: 0; translate: 0 22px; } }
+
+.hero__art { animation: introPop .9s var(--ease-back) .25s backwards; }
+@keyframes introPop { from { opacity: 0; scale: .85; } }
+
+.rainbow span { transform-origin: 50% 100%; animation: rise .7s var(--ease-back) backwards; }
+.rainbow span:nth-child(1) { animation-delay: .35s; }
+.rainbow span:nth-child(2) { animation-delay: .42s; }
+.rainbow span:nth-child(3) { animation-delay: .49s; }
+.rainbow span:nth-child(4) { animation-delay: .56s; }
+.rainbow span:nth-child(5) { animation-delay: .63s; }
+@keyframes rise { from { scale: .6 0; opacity: 0; } }
+
+.bubble { animation: pop .55s var(--ease-back) backwards, bob 5s ease-in-out infinite; }
+.bubble--1 { animation-delay: .75s, 0s; }
+.bubble--2 { animation-delay: .85s, -1.2s; }
+.bubble--3 { animation-delay: .95s, -2.4s; }
+.bubble--4 { animation-delay: 1.05s, -3.6s; }
+@keyframes pop { from { scale: 0; opacity: 0; } }
+
+/* Destaques do título se "pintam" */
+.hl::after { transform-origin: 0 50%; animation: paint .6s var(--ease-out) backwards; }
+.hl--pink::after { animation-delay: .7s; }
+.hl--orange::after { animation-delay: .95s; }
+@keyframes paint { from { scale: 0 1; } }
+
+/* Variações de entrada ao rolar */
+.reveal--left { transform: translateX(-40px); }
+.reveal--right { transform: translateX(40px); }
+.reveal--pop { transform: translateY(24px) scale(.94); }
+.reveal.is-visible { transform: none; }
+
+/* Brilho que passa nos botões principais */
+.btn--shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn--shine::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  translate: -120% 0; animation: shine 4.5s ease-in-out 2s infinite;
+}
+.btn--white.btn--shine::after { background: linear-gradient(110deg, transparent 30%, rgba(247, 42, 114, .14) 50%, transparent 70%); }
+@keyframes shine { 0% { translate: -120% 0; } 30%, 100% { translate: 120% 0; } }
+
+/* Ícone do WhatsApp balança no hover */
+.btn:hover svg, .wa-float:hover svg { animation: wiggle .5s ease-in-out; }
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; } 50% { rotate: 10deg; } 75% { rotate: -6deg; } }
+
+/* Cards: ícone "dança" e turmas pulam no hover */
+.card:hover .card__icon { animation: iconHop .55s var(--ease-back); }
+@keyframes iconHop { 0% { rotate: -6deg; translate: 0 0; } 40% { rotate: 6deg; translate: 0 -8px; } 100% { rotate: -6deg; translate: 0 0; } }
+.class-card__emoji { transition: transform .35s var(--ease-back); }
+.class-card:hover .class-card__emoji { transform: translateY(-6px) rotate(-8deg) scale(1.06); }
+.class-card.is-visible .levels li { animation: pop .45s var(--ease-back) backwards; }
+.class-card.is-visible .levels li:nth-child(1) { animation-delay: .35s; }
+.class-card.is-visible .levels li:nth-child(2) { animation-delay: .45s; }
+
+/* Depoimentos e nota */
+.quote { transition: transform .3s var(--ease-out), box-shadow .3s; }
+.quote:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -22px rgba(43, 33, 64, .35); }
+.stars--big { display: inline-block; }
+.score.is-counted .stars--big { animation: starPulse .6s var(--ease-back); }
+@keyframes starPulse { 50% { scale: 1.15; } }
+
+/* Itens da lista entram em sequência */
+.reveal.is-visible .checks li { animation: introUp .5s var(--ease-out) backwards; }
+.reveal.is-visible .checks li:nth-child(1) { animation-delay: .15s; }
+.reveal.is-visible .checks li:nth-child(2) { animation-delay: .22s; }
+.reveal.is-visible .checks li:nth-child(3) { animation-delay: .29s; }
+.reveal.is-visible .checks li:nth-child(4) { animation-delay: .36s; }
+.reveal.is-visible .checks li:nth-child(5) { animation-delay: .43s; }
+.reveal.is-visible .checks li:nth-child(6) { animation-delay: .5s; }
+.reveal.is-visible .food__tags li { animation: pop .45s var(--ease-back) backwards; }
+.reveal.is-visible .food__tags li:nth-child(1) { animation-delay: .3s; }
+.reveal.is-visible .food__tags li:nth-child(2) { animation-delay: .4s; }
+.reveal.is-visible .food__tags li:nth-child(3) { animation-delay: .5s; }
+
+/* Prato gira devagar (o emoji central fica parado) */
+.plate { animation: spin 40s linear infinite; }
+.plate__item, .plate__center { animation: spin 40s linear infinite reverse; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Balãozinho do WhatsApp */
+.wa-float__tip {
+  position: absolute; right: calc(100% + 12px); top: 50%; white-space: nowrap;
+  padding: .5rem .9rem; border-radius: 14px; background: #fff; color: var(--ink);
+  font-weight: 800; font-size: .95rem; box-shadow: var(--shadow);
+  opacity: 0; translate: 8px -50%; pointer-events: none; transition: opacity .3s, translate .3s var(--ease-back);
+}
+.wa-float__tip::after {
+  content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; background: #fff;
+  transform: translateY(-50%) rotate(45deg); border-radius: 2px;
+}
+.wa-float.show-tip .wa-float__tip, .wa-float:hover .wa-float__tip { opacity: 1; translate: 0 -50%; }
+
+
+/* Hover rápido depois que o card já entrou */
+.reveal.is-done { transition: opacity .3s ease, transform .3s var(--ease-out), box-shadow .3s, background .25s; transition-delay: 0s !important; }
+.card.is-visible:hover { transform: translateY(-6px) rotate(-.5deg); }
+.class-card.is-visible:hover { transform: translateY(-6px); }
+.quote.is-visible:hover { transform: translateY(-6px); }
+
+@media (max-width: 880px) {
+  .reveal--left, .reveal--right { transform: translateY(26px); }
 }
 
 /* ===== Responsivo ===== */
@@ -461,5 +585,5 @@ p { margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .reveal--left, .reveal--right, .reveal--pop { opacity: 1; transform: none; }
 }
