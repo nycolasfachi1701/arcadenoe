@@ -296,6 +296,7 @@ p { margin: 0 0 1em; }
 .quote--orange { --c: var(--orange); }
 .quote--blue { --c: var(--blue); }
 .quote--pink { --c: var(--pink); }
+.quote--green { --c: var(--green); }
 
 /* CTA */
 .cta { padding: 1rem 0 2rem; }
